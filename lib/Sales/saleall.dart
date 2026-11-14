@@ -59,6 +59,7 @@ class _SaleAllPageState extends State<SaleAllPage> {
   String _query = '';
   String _selectedCategory = '';
   bool _isSearchFocused = false;
+  bool _keepListOnSearchClear = false;
 
   Stream<QuerySnapshot>? _productsStream;
   bool _isLoadingStream = true;
@@ -89,7 +90,15 @@ class _SaleAllPageState extends State<SaleAllPage> {
   @override
   void initState() {
     super.initState();
-    _searchCtrl.addListener(() => setState(() => _query = _searchCtrl.text.toLowerCase()));
+    _searchCtrl.addListener(() {
+      final text = _searchCtrl.text.toLowerCase();
+      if (text.isEmpty && _keepListOnSearchClear) {
+        setState(() {});
+        return;
+      }
+      _keepListOnSearchClear = false;
+      setState(() => _query = text);
+    });
     _initializeProductsStream();
 
     // Always extract orderName from savedOrderData if available
@@ -580,6 +589,13 @@ class _SaleAllPageState extends State<SaleAllPage> {
     );
   }
 
+  void _clearSearchBarKeepList() {
+    if (_searchCtrl.text.isNotEmpty) {
+      _keepListOnSearchClear = true;
+      _searchCtrl.clear();
+    }
+  }
+
   bool _addToCart(String id, String name, double price, double cost, bool stockEnabled, double stock, double quantity,
       {String? taxName, double? taxPercentage, String? taxType, List<Map<String, dynamic>>? taxes, String? category}) {
     final idx = _cart.indexWhere((item) => item.productId == id);
@@ -637,6 +653,7 @@ class _SaleAllPageState extends State<SaleAllPage> {
       }
     });
 
+    _clearSearchBarKeepList();
     widget.onCartChanged?.call(_cart);
     return true;
   }
@@ -951,11 +968,15 @@ class _SaleAllPageState extends State<SaleAllPage> {
                     padding: R.all(context, 10),
                     child: HeroIcon(HeroIcons.magnifyingGlass, color: kPrimaryColor, size: R.sp(context, 18)),
                   ),
-                  suffixIcon: _searchFocusNode.hasFocus
+                  suffixIcon: (_searchFocusNode.hasFocus || hasText || _query.isNotEmpty)
                       ? IconButton(
                     icon: HeroIcon(HeroIcons.xMark, color: kPrimaryColor, size: R.sp(context, 18)),
                     onPressed: () {
+                      _keepListOnSearchClear = false;
                       _searchCtrl.clear();
+                      setState(() {
+                        _query = '';
+                      });
                       _searchFocusNode.unfocus();
                     },
                   )
@@ -1021,6 +1042,10 @@ class _SaleAllPageState extends State<SaleAllPage> {
             return GestureDetector(
               onTap: () {
                 setState(() {
+                  if (_searchCtrl.text.isEmpty) {
+                    _keepListOnSearchClear = false;
+                    _query = '';
+                  }
                   if (cat == 'Favorite') {
                     _showFavoritesOnly = true;
                     _selectedCategory = cat;
@@ -1203,6 +1228,7 @@ class _SaleAllPageState extends State<SaleAllPage> {
               return;
             }
             if (price > 0) {
+              _clearSearchBarKeepList();
               final cost = (data['costPrice'] ?? 0.0).toDouble();
               final taxes = _parseTaxesFromData(data);
               final String? taxName = data['taxName'] as String?;
