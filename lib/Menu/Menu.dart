@@ -16,6 +16,7 @@ import 'package:maxmybill/Menu/AddCustomer.dart';
 import 'package:maxmybill/Menu/SettleManualCredit.dart';
 import 'package:maxmybill/Menu/KnowledgePage.dart';
 import 'package:maxmybill/Menu/SupportPage.dart';
+import 'package:maxmybill/Menu/VideoTutorialPage.dart';
 import 'AiChatPage.dart';
 import 'package:maxmybill/components/common_bottom_nav.dart';
 import 'package:maxmybill/components/premium_lock_ui.dart';
@@ -1113,65 +1114,7 @@ class _MenuPageState extends State<MenuPage> {
 }
 
 
-// ==========================================
-// VIDEO TUTORIAL PAGE (STYLIZED)
-// ==========================================
-class VideoTutorialPage extends StatelessWidget {
-  final VoidCallback onBack;
-  const VideoTutorialPage({super.key, required this.onBack});
-
-  @override
-  Widget build(BuildContext context) {
-    return PopScope(
-      canPop: false,
-      onPopInvokedWithResult: (didPop, result) {
-        if (!didPop) onBack();
-      },
-      child: Scaffold(
-        backgroundColor: kWhite,
-        appBar: AppBar(
-        shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(bottom: Radius.circular(24)),
-        ),
-          title: const Text('Tutorials', style: TextStyle(color: kWhite,fontWeight: FontWeight.bold, fontSize: 16)),
-          backgroundColor: kPrimaryColor, centerTitle: true, elevation: 0,
-          leading: IconButton(icon: const HeroIcon(HeroIcons.arrowLeft, color: kWhite, size: 18), onPressed: onBack),
-        ),
-        body: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Container(
-                padding: const EdgeInsets.all(32),
-                decoration: BoxDecoration(color: kPrimaryColor.withOpacity(0.05), shape: BoxShape.circle),
-                child: const HeroIcon(HeroIcons.playCircle, style: HeroIconStyle.solid, size: 80, color: kPrimaryColor),
-              ),
-              const SizedBox(height: 32),
-              const Text('Master Your Business', style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900, color: kBlack87)),
-              const SizedBox(height: 12),
-              const Text('Watch our comprehensive video guide to learn how to manage inventory, sales, and staff effectively.',
-                  textAlign: TextAlign.center, style: TextStyle(fontSize: 14, color: kBlack54, height: 1.5, fontWeight: FontWeight.w500)),
-              const SizedBox(height: 40),
-              SizedBox(
-                width: double.infinity, height: 56,
-                child: ElevatedButton.icon(
-                  icon: const HeroIcon(HeroIcons.arrowTopRightOnSquare, size: 18),
-                  label: const Text('Watch on YouTube', style: TextStyle(fontWeight: FontWeight.w800, letterSpacing: 1.0)),
-                  style: ElevatedButton.styleFrom(backgroundColor: kPrimaryColor, elevation: 0, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
-                  onPressed: () async {
-                    final url = Uri.parse('https://www.youtube.com');
-                    if (await launcher.canLaunchUrl(url)) await launcher.launchUrl(url, mode: launcher.LaunchMode.externalApplication);
-                  },
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-}
+// VideoTutorialPage is implemented in lib/Menu/VideoTutorialPage.dart
 
 // ==========================================
 // 2. HELPER WIDGETS (With onBack callback)

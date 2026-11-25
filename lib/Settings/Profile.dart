@@ -227,8 +227,6 @@ class _SettingsPageState extends State<SettingsPage> {
         return FAQsPage(onBack: _goBack);
       case 'UpcomingFeatures':
         return UpcomingFeaturesPage(onBack: _goBack);
-      case 'VideoTutorials':
-        return VideoTutorialsPage(onBack: _goBack);
       default:
         return _buildMainSettingsPage(context, MediaQuery.sizeOf(context).width);
     }
@@ -5152,18 +5150,6 @@ class HelpPage extends StatelessWidget {
                 ListTile(
                   leading: Container(
                     padding: const EdgeInsets.all(8),
-                    decoration: BoxDecoration(color: Colors.red.withAlpha(25), borderRadius: BorderRadius.circular(8)),
-                    child: const Icon(Icons.play_circle_rounded, color: Colors.red, size: 20),
-                  ),
-                  title: const Text('Video Tutorials', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, fontFamily: 'NotoSans')),
-                  subtitle: const Text('Learn with step-by-step videos', style: TextStyle(fontSize: 11, color: kBlack54, fontWeight: FontWeight.w500, fontFamily: 'Lato')),
-                  trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 14, color: kGrey400),
-                  onTap: () => onNavigate('VideoTutorials'),
-                ),
-                const Divider(height: 1, indent: 60, color: kGrey100),
-                ListTile(
-                  leading: Container(
-                    padding: const EdgeInsets.all(8),
                     decoration: BoxDecoration(color: Colors.purple.withAlpha(25), borderRadius: BorderRadius.circular(8)),
                     child: const Icon(Icons.upcoming_rounded, color: Colors.purple, size: 20),
                   ),
@@ -5354,67 +5340,6 @@ class UpcomingFeaturesPage extends StatelessWidget {
             ),
           ),
         ],
-      ),
-    );
-  }
-}
-
-// ==========================================
-// VIDEO TUTORIALS PAGE
-// ==========================================
-
-class VideoTutorialsPage extends StatelessWidget {
-  final VoidCallback onBack;
-  const VideoTutorialsPage({super.key, required this.onBack});
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: kGreyBg,
-      appBar: AppBar(
-        shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(bottom: Radius.circular(24)),
-        ),
-        title: const Text('Video Tutorials', style: TextStyle(color: kWhite, fontWeight: FontWeight.w700, fontSize: 16, fontFamily: 'NotoSans')),
-        backgroundColor: kPrimaryColor,
-        elevation: 0,
-        centerTitle: true,
-        leading: IconButton(icon: const Icon(Icons.arrow_back, color: kWhite, size: 18), onPressed: onBack),
-      ),
-      body: ListView(
-        padding: const EdgeInsets.all(16),
-        children: [
-          _buildVideoItem('Getting Started', '5 min', Icons.play_circle_filled_rounded),
-          _buildVideoItem('Adding Products', '3 min', Icons.play_circle_filled_rounded),
-          _buildVideoItem('Making Sales', '4 min', Icons.play_circle_filled_rounded),
-          _buildVideoItem('Printer Setup', '2 min', Icons.play_circle_filled_rounded),
-          _buildVideoItem('Reports & Analytics', '6 min', Icons.play_circle_filled_rounded),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildVideoItem(String title, String duration, IconData icon) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 12),
-      decoration: BoxDecoration(
-        color: kWhite,
-        borderRadius: BorderRadius.circular(12),
-        border: Border.all(color: kGrey200),
-      ),
-      child: ListTile(
-        contentPadding: const EdgeInsets.all(12),
-        leading: Container(
-          width: 80, height: 50,
-          decoration: BoxDecoration(
-            color: Colors.red.withAlpha(25),
-            borderRadius: BorderRadius.circular(10),
-          ),
-          child: const Icon(Icons.play_circle_filled_rounded, color: Colors.red, size: 32),
-        ),
-        title: Text(title, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, fontFamily: 'NotoSans')),
-        subtitle: Text(duration, style: const TextStyle(fontSize: 11, color: kBlack54, fontFamily: 'Lato')),
-        trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 14, color: kGrey400),
       ),
     );
   }
